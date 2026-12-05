@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="320dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+    <!-- Fundo e aro metálico -->
+    <path
+        android:fillColor="#0A0F13"
+        android:pathData="M160,8 A152,152 0 1,0 160,312 A152,152 0 1,0 160,8 Z"
+        android:strokeColor="#BEC8D2"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M160,15 A145,145 0 1,0 160,305 A145,145 0 1,0 160,15 Z"
+        android:strokeColor="#3E4850"
+        android:strokeWidth="1.5" />
+    <!-- Marcações principais (0 a 240 km/h) -->
+    <path
+        android:pathData="M56,220 L68,213 M44,184 L57,181 M42,145 L56,147 M56,100 L68,107 M88,66 L97,77 M130,45 L134,58 M178,42 L176,56 M222,58 L215,70 M256,90 L245,99 M275,132 L262,136 M276,176 L262,174 M260,216 L248,209"
+        android:strokeColor="#DEE3E9"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.5" />
+</vector>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Velocímetro com margem segura para o recorte do ícone adaptativo. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25,68 C25,51 38,37 54,37 C70,37 83,51 83,68"
+        android:strokeColor="#36C6E8"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,54 L36,57 M41,42 L44,47 M54,38 L54,44 M67,42 L64,47 M77,54 L72,57"
+        android:strokeColor="#DDEAF5"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,68 L69,49"
+        android:strokeColor="#F5B942"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+    <path android:fillColor="#56D6A0" android:pathData="M54,62a6,6 0,1 0,0 12a6,6 0,1 0,0 -12" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,78 L74,78"
+        android:strokeColor="#203244"
+        android:strokeLineCap="round"
+        android:strokeWidth="4" />
+</vector>

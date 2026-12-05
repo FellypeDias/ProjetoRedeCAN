@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="320dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+    <!-- Fundo e aro metálico -->
+    <path
+        android:fillColor="#0A0F13"
+        android:pathData="M160,8 A152,152 0 1,0 160,312 A152,152 0 1,0 160,8 Z"
+        android:strokeColor="#BEC8D2"
+        android:strokeWidth="4" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M160,15 A145,145 0 1,0 160,305 A145,145 0 1,0 160,15 Z"
+        android:strokeColor="#3E4850"
+        android:strokeWidth="1.5" />
+    <!-- Faixa vermelha (Redline 4.5 - 6) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M271,89 A132,132 0 0,1 253,253"
+        android:strokeColor="#DE3730"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <!-- Marcações principais (0 a 6) -->
+    <path
+        android:pathData="M56,220 L68,213 M40,160 L54,160 M56,100 L68,107 M100,56 L107,68 M160,40 L160,54 M220,56 L213,68 M264,100 L252,107 M280,160 L266,160 M264,220 L252,213"
+        android:strokeColor="#DEE3E9"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.5" />
+</vector>

@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/painelClusterRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F1418"
+    android:padding="12dp"
+    tools:context=".MainActivity">
+
+    <!-- ========================================================= -->
+    <!-- MOSTRADOR ESQUERDO: VELOCÍMETRO (0-240) + SETAS + TEMP    -->
+    <!-- ========================================================= -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/gaugeVelocidadeContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/barraEsp32"
+        app:layout_constraintEnd_toStartOf="@+id/midColuna"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgDialVelocidade"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="Mostrador de Velocidade"
+            android:src="@drawable/bg_velocimetro_dial"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/lblUnidadeVel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="56dp"
+            android:text="km/h"
+            android:textColor="#BEC8D2"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialVelocidade"
+            app:layout_constraintStart_toStartOf="@+id/imgDialVelocidade"
+            app:layout_constraintTop_toTopOf="@+id/imgDialVelocidade" />
+
+        <!-- Setas dentro do Velocímetro -->
+        <TextView
+            android:id="@+id/indicadorSetaEsq"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="36dp"
+            android:alpha="0.25"
+            android:text="◀"
+            android:textColor="#4EDEA3"
+            android:textSize="22sp"
+            app:layout_constraintBottom_toBottomOf="@+id/imgDialVelocidade"
+            app:layout_constraintEnd_toStartOf="@+id/indicadorSetaDir"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="@+id/imgDialVelocidade"
+            app:layout_constraintTop_toTopOf="@+id/imgDialVelocidade"
+            app:layout_constraintVertical_bias="0.38" />
+
+        <TextView
+            android:id="@+id/indicadorSetaDir"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.25"
+            android:text="▶"
+            android:textColor="#4EDEA3"
+            android:textSize="22sp"
+            app:layout_constraintBottom_toBottomOf="@+id/indicadorSetaEsq"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialVelocidade"
+            app:layout_constraintStart_toEndOf="@+id/indicadorSetaEsq"
+            app:layout_constraintTop_toTopOf="@+id/indicadorSetaEsq" />
+
+        <!-- Sub-gauge Temperatura (50 - 90 - 130 °C) -->
+        <FrameLayout
+            android:id="@+id/subGaugeTemp"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginBottom="18dp"
+            app:layout_constraintBottom_toBottomOf="@+id/imgDialVelocidade"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialVelocidade"
+            app:layout_constraintStart_toStartOf="@+id/imgDialVelocidade">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Sub-gauge Temperatura"
+                android:src="@drawable/bg_subgauge_arc" />
+
+            <ImageView
+                android:id="@+id/ponteiroTemp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Ponteiro Temperatura"
+                android:rotation="0"
+                android:src="@drawable/ic_ponteiro_vermelho" />
+
+            <TextView
+                android:id="@+id/txtTempMotorGauge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="2dp"
+                android:background="#CC0F1418"
+                android:paddingHorizontal="2dp"
+                android:text="🌡 90°C"
+                android:textColor="#DEE3E9"
+                android:textSize="8sp"
+                android:textStyle="bold" />
+
+        </FrameLayout>
+
+        <!-- Ponteiro Principal Velocidade (-135° a +135°) -->
+        <ImageView
+            android:id="@+id/ponteiroVelocidade"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="Ponteiro Velocidade"
+            android:rotation="-43"
+            android:src="@drawable/ic_ponteiro_vermelho"
+            app:layout_constraintBottom_toBottomOf="@+id/imgDialVelocidade"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialVelocidade"
+            app:layout_constraintStart_toStartOf="@+id/imgDialVelocidade"
+            app:layout_constraintTop_toTopOf="@+id/imgDialVelocidade" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ========================================================= -->
+    <!-- COLUNA CENTRAL: DISPLAY LCD (MID) + LUZES ESPIA           -->
+    <!-- ========================================================= -->
+    <LinearLayout
+        android:id="@+id/midColuna"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="6dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/barraEsp32"
+        app:layout_constraintEnd_toStartOf="@+id/gaugeRpmContainer"
+        app:layout_constraintHorizontal_weight="1.05"
+        app:layout_constraintStart_toEndOf="@+id/gaugeVelocidadeContainer"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#1B2024"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/indicadorFarol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="☀ BAIXO"
+                    android:textColor="#FFB95F"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtIluminacao"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="💡 85%"
+                    android:textColor="#89CEFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/indicadorCruise"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#00A572"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="CRUISE: DESLIGADO • -- km/h"
+                    android:textColor="#002114"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtVelocidade"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="82 km/h"
+                    android:textColor="#DEE3E9"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtRpm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0 rpm"
+                    android:textColor="#BEC8D2"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/txtTempMotor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🌡 90°C"
+                    android:textColor="#4EDEA3"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/txtCombustivel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="⛽ 68%"
+                    android:textColor="#89CEFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/txtOdometro"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="70045 km"
+                    android:textColor="#BEC8D2"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#171C20"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/indicadorPorta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="FECHADA"
+                android:textColor="#4EDEA3"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/indicadorFreio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="FREIO ON"
+                android:textColor="#FFB4AB"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/indicadorPiscaAlerta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="ALERTA"
+                android:textColor="#88929B"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/indicadorBt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="ᛒ BT OFF"
+                android:textColor="#FFB4AB"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/indicadorMute"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="Som ativado"
+                android:gravity="center"
+                android:paddingHorizontal="4dp"
+                android:text="🔊"
+                android:textColor="#DEE3E9"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ========================================================= -->
+    <!-- MOSTRADOR DIREITO: TACÔMETRO (x1000rpm) + COMBUSTÍVEL     -->
+    <!-- ========================================================= -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/gaugeRpmContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/barraEsp32"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@+id/midColuna"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgDialRpm"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="Mostrador de RPM"
+            android:src="@drawable/bg_tacometro_dial"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="56dp"
+            android:text="x1000rpm"
+            android:textColor="#BEC8D2"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialRpm"
+            app:layout_constraintStart_toStartOf="@+id/imgDialRpm"
+            app:layout_constraintTop_toTopOf="@+id/imgDialRpm" />
+
+        <!-- Sub-gauge Combustível (0 - 1/2 - 1) -->
+        <FrameLayout
+            android:id="@+id/subGaugeCombustivel"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginBottom="18dp"
+            app:layout_constraintBottom_toBottomOf="@+id/imgDialRpm"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialRpm"
+            app:layout_constraintStart_toStartOf="@+id/imgDialRpm">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Sub-gauge Combustível"
+                android:src="@drawable/bg_subgauge_arc" />
+
+            <ImageView
+                android:id="@+id/ponteiroCombustivel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Ponteiro Combustível"
+                android:rotation="35"
+                android:src="@drawable/ic_ponteiro_vermelho" />
+
+            <TextView
+                android:id="@+id/txtCombustivelGauge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="2dp"
+                android:background="#CC0F1418"
+                android:paddingHorizontal="2dp"
+                android:text="⛽ 68%"
+                android:textColor="#89CEFF"
+                android:textSize="8sp"
+                android:textStyle="bold" />
+
+        </FrameLayout>
+
+        <!-- Ponteiro Principal RPM (-135° a +135°) -->
+        <ImageView
+            android:id="@+id/ponteiroRpm"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="Ponteiro RPM"
+            android:rotation="-28"
+            android:src="@drawable/ic_ponteiro_vermelho"
+            app:layout_constraintBottom_toBottomOf="@+id/imgDialRpm"
+            app:layout_constraintEnd_toEndOf="@+id/imgDialRpm"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="@+id/imgDialRpm"
+            app:layout_constraintTop_toTopOf="@+id/imgDialRpm"
+            app:layout_constraintVertical_bias="0.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ========================================================= -->
+    <!-- BARRA INFERIOR: BOTÕES ESP32 / BT + DIAGNÓSTICO           -->
+    <!-- ========================================================= -->
+    <LinearLayout
+        android:id="@+id/barraEsp32"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnProcurarEsp32"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#252B2F"
+            android:text="Procurar ESP32"
+            android:textColor="#DEE3E9"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnConectarBt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#89CEFF"
+            android:text="Conectar BT"
+            android:textColor="#00344D"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnDesconectarBt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:backgroundTint="#93000A"
+            android:text="Desconectar BT"
+            android:textColor="#FFDAD6"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

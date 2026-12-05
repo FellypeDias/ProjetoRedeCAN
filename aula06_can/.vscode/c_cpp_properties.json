@@ -1,0 +1,36 @@
+{
+  "configurations": [
+    {
+      "name": "ESP-IDF",
+      "compilerPath": "C:/Espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc.exe",
+      "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+      "intelliSenseMode": "gcc-x64",
+      "configurationProvider": "ms-vscode.cmake-tools",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/main",
+        "${workspaceFolder}/build/config",
+        "C:/esp/v6.1/esp-idf/components/**",
+        "C:/esp/v6.1/esp-idf/components/esp_timer/include",
+        "C:/esp/v6.1/esp-idf/components/driver/twai/include",
+        "C:/esp/v6.1/esp-idf/components/driver/i2c/include",
+        "C:/esp/v6.1/esp-idf/components/esp_driver_i2c/include",
+        "C:/esp/v6.1/esp-idf/components/esp_driver_gpio/include",
+        "C:/esp/v6.1/esp-idf/components/freertos/FreeRTOS-Kernel/include",
+        "C:/esp/v6.1/esp-idf/components/freertos/config/include"
+      ],
+      "forcedInclude": [
+        "${workspaceFolder}/build/config/sdkconfig.h"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}",
+          "${workspaceFolder}/main",
+          "C:/esp/v6.1/esp-idf/components"
+        ],
+        "limitSymbolsToIncludedHeaders": false
+      }
+    }
+  ],
+  "version": 4
+}

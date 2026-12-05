@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="320dp"
+    android:viewportWidth="320"
+    android:viewportHeight="320">
+    <!-- Ponteiro apontando para cima (0°), rotacione com android:rotation -->
+    <path
+        android:pathData="M160,160 L160,44"
+        android:strokeColor="#FF5449"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <!-- Centro metálico -->
+    <path
+        android:fillColor="#171C20"
+        android:pathData="M160,144 A16,16 0 1,0 160,176 A16,16 0 1,0 160,144 Z"
+        android:strokeColor="#BEC8D2"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#0A0F13"
+        android:pathData="M160,151 A9,9 0 1,0 160,169 A9,9 0 1,0 160,151 Z" />
+</vector>
